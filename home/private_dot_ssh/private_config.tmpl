@@ -34,3 +34,5 @@ Host *
   TCPKeepAlive yes
   IPQoS=throughput
   SetEnv TERM=xterm-256color
+  # macOS /etc/ssh/crypto.conf puts classic ecdh-sha2-nistp256 first, prefer the post-quantum hybrids
+  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
