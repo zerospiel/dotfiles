@@ -9,4 +9,6 @@ cat >"$tmp_dir/Brewfile" <<'BREWFILE'
 {{ includeTemplate "Brewfile" . }}
 BREWFILE
 
-brew bundle install --file="$tmp_dir/Brewfile"
+# a Brewfile edit shouldn't upgrade every outdated formula as a side effect; brew may
+# still upgrade dependencies that a newly added formula needs
+brew bundle install --no-upgrade --file="$tmp_dir/Brewfile"
