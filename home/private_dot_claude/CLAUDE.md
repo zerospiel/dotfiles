@@ -16,7 +16,8 @@
 - Check the installed version (`--help`, `go doc`) instead of guessing flags or APIs.
 
 ## Git
-- Conventional Commits: `type(scope): summary`, imperative, lower-case, ≤72 chars.
+- Follow the repo's commit convention (check `git log`); where there is none, use
+  Conventional Commits: `type(scope): summary`, imperative, lower-case, ≤72 chars.
 - Commit body: brief, no flowery language; where possible a bullet list of
   changes as `what: why`.
 - Commits are SSH-signed; never use --no-gpg-sign or touch signing config.

@@ -19,6 +19,7 @@ Library/**
 {{- else }}
 .claude/**
 !.claude
+!.claude/CLAUDE.md
 !.claude/skills
 !.claude/skills/gopls
 !.claude/skills/gopls/**
