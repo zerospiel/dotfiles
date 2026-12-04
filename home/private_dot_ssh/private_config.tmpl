@@ -34,5 +34,11 @@ Host *
   TCPKeepAlive yes
   IPQoS=throughput
   SetEnv TERM=xterm-256color
-  # macOS /etc/ssh/crypto.conf puts classic ecdh-sha2-nistp256 first, prefer the post-quantum hybrids
-  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+  {{- /* only macOS needs this; an algorithm ssh doesn't know is a fatal config error, and mlkem768x25519 needs OpenSSH 9.9+ */}}
+  {{- if and (eq .chezmoi.os "darwin") (lookPath "ssh") }}
+  {{-   if output "ssh" "-Q" "kex" | splitList "\n" | has "mlkem768x25519-sha256" }}
+  # macOS /etc/ssh/crypto.conf puts classic ecdh-sha2-nistp256 first, setting this here wins over
+  # it and ^ keeps ssh's default list behind mlkem, so the sntrup hybrids come next
+  KexAlgorithms ^mlkem768x25519-sha256
+  {{-   end }}
+  {{- end }}
