@@ -2,4 +2,11 @@
 {{- /* managed keys from .chezmoitemplates/claude-settings.json win, keys Claude Code writes itself are kept */ -}}
 {{- $current := dict -}}
 {{- if trim .chezmoi.stdin }}{{ $current = fromJson .chezmoi.stdin }}{{ end -}}
-{{- mergeOverwrite $current (include ".chezmoitemplates/claude-settings.json" | fromJson) | toPrettyJson }}
+{{- /* toJson sorts keys, so the comparison ignores the order Claude Code writes keys in; mergeOverwrite mutates $current, so snapshot it first */ -}}
+{{- $before := toJson $current -}}
+{{- $merged := mergeOverwrite $current (include ".chezmoitemplates/claude-settings.json" | fromJson) -}}
+{{- if eq (toJson $merged) $before -}}
+{{-   .chezmoi.stdin -}}
+{{- else -}}
+{{-   $merged | toPrettyJson -}}
+{{- end -}}
