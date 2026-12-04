@@ -17,12 +17,7 @@ Library/**
 .ssh/work
 .ssh/work.pub
 {{- else }}
-.claude/**
-!.claude
-!.claude/CLAUDE.md
-!.claude/skills
-!.claude/skills/gopls
-!.claude/skills/gopls/**
+.claude/settings.json
 agents/**
 .ssh/pers*
 {{- end }}
