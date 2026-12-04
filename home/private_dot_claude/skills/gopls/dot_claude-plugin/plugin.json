@@ -1,0 +1,6 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "gopls",
+  "version": "0.1.0",
+  "description": "gopls MCP server, plus its model instructions injected at session start in Go workspaces"
+}

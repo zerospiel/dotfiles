@@ -18,6 +18,10 @@ Library/**
 .ssh/work.pub
 {{- else }}
 .claude/**
+!.claude
+!.claude/skills
+!.claude/skills/gopls
+!.claude/skills/gopls/**
 agents/**
 .ssh/pers*
 {{- end }}

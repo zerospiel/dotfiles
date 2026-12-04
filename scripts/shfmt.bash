@@ -9,7 +9,7 @@ fi
 
 if (($# == 0)); then
   cd "$(dirname "${BASH_SOURCE[0]}")/.."
-  set -- scripts/*.bash home/dot_bashrc home/dot_bash_profile
+  set -- scripts/*.bash home/dot_bashrc home/dot_bash_profile home/private_dot_claude/skills/gopls/hooks/executable_session-start.sh
 fi
 
 exec shfmt -ln bash -i 2 -ci "$mode" "$@"

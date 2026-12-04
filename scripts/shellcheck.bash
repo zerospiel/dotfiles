@@ -4,7 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-shellcheck -s bash -x scripts/*.bash home/dot_bashrc home/dot_bash_profile
+shellcheck -s bash -x scripts/*.bash home/dot_bashrc home/dot_bash_profile home/private_dot_claude/skills/gopls/hooks/executable_session-start.sh
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT
