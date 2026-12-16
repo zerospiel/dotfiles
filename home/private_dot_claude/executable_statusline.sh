@@ -47,8 +47,15 @@ elif [[ -f $cache ]]; then
   stale=true
 fi
 
+# working dir and git branch, like PS1; short commit hash when detached
+dir=$(jq -r '.workspace.current_dir // .cwd // empty' <<<"$input")
+branch=''
+if [[ -d $dir ]]; then
+  branch=$(git -C "$dir" symbolic-ref --short -q HEAD 2>/dev/null || git -C "$dir" rev-parse --short -q HEAD 2>/dev/null || true)
+fi
+
 jq -r --argjson now "$(date +%s)" --argjson usage "$usage" --argjson settings "$settings" --arg main "$transcript" \
-  --argjson limits "${limits:-null}" --argjson stale "$stale" '
+  --argjson limits "${limits:-null}" --argjson stale "$stale" --arg dir "${dir##*/}" --arg branch "$branch" '
   def h: if . == null then "-"
     elif . >= 1e9 then "\(. / 1e8 | floor / 10)G"
     elif . >= 1e6 then "\(. / 1e5 | floor / 10)M"
@@ -83,6 +90,8 @@ jq -r --argjson now "$(date +%s)" --argjson usage "$usage" --argjson settings "$
   | (.model.id // "" | sub("\\[1m\\]$"; "")) as $id
   | [
       ([
+        (if $dir == "" then empty else "\u001b[38;5;5m\($dir)\u001b[0m"
+          + (if $branch == "" then "" else " \u001b[38;5;14m(\($branch))\u001b[0m" end) end),
         .model.display_name,
         (.effort.level // empty),
         (if .fast_mode then "fast" else empty end),
