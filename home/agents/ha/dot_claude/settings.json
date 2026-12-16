@@ -1,5 +1,10 @@
 {
+  "enabledMcpjsonServers": [
+    "home_assistant"
+  ],
   "permissions": {
-    "allow": ["mcp__home_assistant__*"]
+    "allow": [
+      "mcp__home_assistant__*"
+    ]
   }
 }
