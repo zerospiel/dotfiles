@@ -22,7 +22,8 @@
   changes as `what: why`.
 - Commits are SSH-signed; never use --no-gpg-sign or touch signing config.
 - Never add Co-Authored-By trailers or any other AI attribution to commits or PRs
-  unless I explicitly ask for it in the current conversation.
+  unless I explicitly ask for it in the current conversation or the repo's
+  checked-in instructions require it.
 - Never commit secrets, .env files, or kubeconfigs.
 
 ## Go
