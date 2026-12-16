@@ -57,6 +57,7 @@
   "enableArtifact": false,
   "disableClaudeAiConnectors": true,
   "syncClaudeAiSkills": false,
+  "awaySummaryEnabled": false,
   "skillOverrides": {
     "artifact-capabilities": "off",
     "artifact-design": "off",
